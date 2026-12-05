@@ -61,5 +61,5 @@ export function toBytes48(hexOrUint8: string | Uint8Array): xdr.ScVal {
   if (bytes.length !== 48) {
     throw new RangeError(`Expected 48 bytes for G1 signature, got ${bytes.length}`);
   }
-  return xdr.ScVal.scvBytes(Buffer.from(bytes));
+  return nativeToScVal(bytes, { type: 'bytes' });
 }
